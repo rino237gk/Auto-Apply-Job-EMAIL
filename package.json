@@ -1,0 +1,17 @@
+{
+  "name": "website-auto-lamar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Buat dan kirim email lamaran kerja dengan bantuan AI",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "multer": "^2.0.2",
+    "nodemailer": "^6.9.16",
+    "pdf-parse": "^1.1.1"
+  }
+}

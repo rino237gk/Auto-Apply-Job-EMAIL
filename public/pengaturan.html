@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pengaturan — Auto Lamar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/"><span class="brand-mark">L</span> Auto Lamar</a>
+    <nav class="nav-links">
+      <a href="/">Tulis Lamaran</a>
+      <a href="/laporan.html">Laporan</a>
+      <a href="/pengaturan.html" class="active">Pengaturan</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <h1>Pengaturan</h1>
+    <p>Data ini dipakai AI untuk menulis surat dan dipakai saat mengirim email. Tersimpan lokal di <code>config.json</code>.</p>
+  </div>
+
+  <div id="pageAlert" class="alert alert-error hidden"></div>
+  <div id="pageOk" class="alert alert-ok hidden"></div>
+
+  <section class="card">
+    <div class="card-head"><h2>Profil pelamar</h2></div>
+    <p class="card-sub">AI memakai data ini agar surat terasa personal. Kolom kosong tidak akan dikarang.</p>
+    <div class="grid-2">
+      <div class="field"><label for="pName">Nama lengkap</label><input type="text" id="pName" placeholder="Nama sesuai CV"></div>
+      <div class="field"><label for="pEmail">Email</label><input type="email" id="pEmail" placeholder="nama@gmail.com"></div>
+      <div class="field"><label for="pPhone">No. HP / WhatsApp</label><input type="text" id="pPhone" placeholder="08xxxxxxxxxx"></div>
+      <div class="field"><label for="pCity">Kota domisili</label><input type="text" id="pCity" placeholder="Bandung"></div>
+    </div>
+    <div class="field"><label for="pEducation">Pendidikan</label><input type="text" id="pEducation" placeholder="S1 Teknik Informatika, Universitas ..."></div>
+    <div class="field"><label for="pSkills">Keahlian <span class="hint">(pisahkan dengan koma)</span></label><input type="text" id="pSkills" placeholder="Excel, digital marketing, komunikasi"></div>
+    <div class="field"><label for="pExperience">Pengalaman singkat</label><textarea id="pExperience" rows="4" placeholder="Contoh: 2 tahun sebagai admin di PT ..."></textarea></div>
+    <div class="field"><label for="pPortfolio">Link portfolio / LinkedIn</label><input type="text" id="pPortfolio" placeholder="https://..."></div>
+    <div class="field"><label for="pSignature">Nama penutup surat <span class="hint">(opsional)</span></label><input type="text" id="pSignature" placeholder="Kosongkan untuk memakai nama lengkap"></div>
+    <div class="field">
+      <label for="pLength">Panjang surat lamaran</label>
+      <select id="pLength">
+        <option value="ringkas">Ringkas — 140-180 kata</option>
+        <option value="standar">Standar — 220-280 kata</option>
+        <option value="detail" selected>Detail untuk ATS — 320-420 kata</option>
+      </select>
+      <div class="help">Mode detail memuat kata kunci lowongan, kecocokan persyaratan, dan pengalaman secara lebih lengkap.</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>Email pengirim (Gmail)</h2></div>
+    <p class="card-sub">Gunakan App Password Gmail, bukan password akun biasa. Aktifkan verifikasi 2 langkah lalu buat App Password di myaccount.google.com.</p>
+    <div class="grid-2">
+      <div class="field"><label for="sUser">Alamat Gmail</label><input type="email" id="sUser" placeholder="nama@gmail.com"></div>
+      <div class="field"><label for="sPass">App Password <span class="hint">(16 digit)</span></label><input type="password" id="sPass" placeholder="xxxx xxxx xxxx xxxx"></div>
+      <div class="field"><label for="sHost">SMTP host</label><input type="text" id="sHost" value="smtp.gmail.com"></div>
+      <div class="field"><label for="sPort">Port</label><input type="number" id="sPort" value="465"></div>
+    </div>
+    <div class="btn-row" style="margin-top:4px">
+      <button id="testSmtpBtn" class="btn btn-ghost">Tes koneksi SMTP</button>
+      <span id="smtpNote" class="small muted"></span>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>CV terlampir</h2></div>
+    <p class="card-sub">Satu file PDF yang ditempel otomatis ke setiap email lamaran. Setelah diunggah, AI langsung membaca isi CV dan mengisi profil pelamar di atas.</p>
+    <div id="cvStatus" class="field"></div>
+    <input type="file" id="cvInput" accept="application/pdf" class="hidden">
+    <div class="btn-row" style="margin-top:0">
+      <button id="uploadCvBtn" class="btn btn-ghost">Pilih file PDF</button>
+      <button id="extractCvBtn" class="btn btn-ghost hidden">Isi profil dari CV (AI)</button>
+      <a id="viewCvLink" class="btn btn-ghost hidden" href="/api/cv" target="_blank" rel="noopener">Lihat CV</a>
+      <button id="removeCvBtn" class="btn btn-danger hidden">Hapus CV</button>
+    </div>
+    <div id="extractNote" class="help hidden"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>AI & model</h2></div>
+    <p class="card-sub">Endpoint OpenAI-compatible. Kunci API tersimpan lokal dan tidak ditampilkan utuh.</p>
+    <div class="field"><label for="aBaseUrl">Base URL</label><input type="text" id="aBaseUrl" placeholder="https://clariohub.id/v1"></div>
+    <div class="field"><label for="aApiKey">API key <span class="hint" id="apiKeyHint"></span></label><input type="password" id="aApiKey" placeholder="Biarkan kosong bila tidak ingin mengubah"></div>
+    <div class="field">
+      <label for="aModel">Model aktif</label>
+      <select id="aModel"></select>
+      <div class="help">Daftar model dimuat dari penyedia. Tandai model yang sering dipakai sebagai favorit.</div>
+    </div>
+    <div class="btn-row" style="margin-top:0">
+      <button id="reloadModelsBtn" class="btn btn-ghost">Muat ulang daftar model</button>
+    </div>
+    <div class="model-list" id="favoriteList"></div>
+  </section>
+
+  <div class="card" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+    <button id="saveBtn" class="btn btn-primary">Simpan pengaturan</button>
+    <span class="small muted">Perubahan disimpan ke config.json di folder aplikasi.</span>
+  </div>
+</main>
+
+<script src="/common.js"></script>
+<script src="/pengaturan.js"></script>
+</body>
+</html>
+
+

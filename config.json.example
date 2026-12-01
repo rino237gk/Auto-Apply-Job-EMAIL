@@ -1,0 +1,33 @@
+{
+  "ai": {
+    "baseUrl": "",
+    "apiKey": "",
+    "model": "",
+    "favorites": []
+  },
+  "smtp": {
+    "host": "",
+    "port": 0,
+    "secure": true,
+    "user": "",
+    "pass": ""
+  },
+  "profile": {
+    "name": "",
+    "phone": "",
+    "email": "",
+    "city": "",
+    "education": "",
+    "skills": "",
+    "experience": "",
+    "portfolio": ""
+  },
+  "letter": {
+    "tone": "",
+    "language": "",
+    "length": "",
+    "signature": ""
+  },
+  "cvSummary": null,
+  "cvName": ""
+}

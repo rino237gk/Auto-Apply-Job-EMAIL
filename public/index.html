@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tulis Lamaran — Auto Lamar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/"><span class="brand-mark">L</span> Auto Lamar</a>
+    <nav class="nav-links">
+      <a href="/" class="active">Tulis Lamaran</a>
+      <a href="/laporan.html">Laporan</a>
+      <a href="/pengaturan.html">Pengaturan</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <h1>Tulis lamaran baru</h1>
+    <p>Tempel deskripsi lowongan, unggah foto poster, atau keduanya. AI menyusun subject dan isi email yang siap dikirim.</p>
+  </div>
+
+  <section class="card">
+    <div class="card-head"><span class="step">Langkah 1</span><h2>Detail lowongan</h2></div>
+    <p class="card-sub">Minimal isi salah satu. Kalau keduanya diisi, hasilnya biasanya lebih akurat.</p>
+
+    <div class="field">
+      <label for="jobText">Deskripsi pekerjaan <span class="hint">(opsional)</span></label>
+      <textarea id="jobText" rows="7" placeholder="Contoh: PT Maju Bersama membuka lowongan Admin Marketing di Bandung. Kualifikasi: D3/S1, menguasai Excel, komunikatif. Kirim lamaran ke hrd@majubersama.co.id dengan subject &quot;Lamaran Admin Marketing - Nama&quot;."></textarea>
+      <div class="help">Boleh tempel teks lengkap lowongan, termasuk persyaratan dan alamat email tujuan.</div>
+    </div>
+
+    <div class="field">
+      <label>Foto poster lowongan <span class="hint">(opsional, PNG/JPG)</span></label>
+      <div id="dropzone" class="dropzone">
+        <strong>Klik untuk pilih foto</strong>
+        <span>atau tarik gambar ke sini &middot; maks 10 MB</span>
+      </div>
+      <input type="file" id="posterInput" accept="image/*" class="hidden">
+      <div id="previewWrap" class="upload-preview hidden" style="margin-top:12px">
+        <img id="previewImg" alt="Pratinjau poster">
+        <div>
+          <div id="previewName" class="small muted" style="margin-bottom:10px"></div>
+          <button type="button" id="removePoster" class="btn btn-ghost btn-sm">Hapus foto</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="modelSelect">Model AI</label>
+      <select id="modelSelect"></select>
+      <div class="help" id="modelHelp">Model favorit tampil di atas. Atur daftar favorit di <a href="/pengaturan.html">Pengaturan</a>.</div>
+    </div>
+
+    <div id="generateAlert" class="alert alert-error hidden"></div>
+    <div class="btn-row">
+      <button id="generateBtn" class="btn btn-primary">
+        <span class="spinner hidden" id="generateSpinner"></span>
+        <span id="generateLabel">Susun surat dengan AI</span>
+      </button>
+      <span class="small muted">Surat bisa diedit dulu sebelum dikirim.</span>
+    </div>
+  </section>
+
+  <section class="card hidden" id="resultCard">
+    <div class="card-head"><span class="step">Langkah 2</span><h2>Periksa lalu kirim</h2></div>
+    <p class="card-sub">Periksa email tujuan dan isi surat. Semua kolom bisa diedit.</p>
+
+    <div class="grid-2">
+      <div class="field">
+        <label for="toInput">Email tujuan <span class="hint">(wajib)</span></label>
+        <input type="email" id="toInput" placeholder="hrd@perusahaan.co.id">
+      </div>
+      <div class="field">
+        <label for="companyInput">Perusahaan</label>
+        <input type="text" id="companyInput" placeholder="Nama perusahaan">
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label for="positionInput">Posisi dilamar</label>
+        <input type="text" id="positionInput" placeholder="Posisi">
+      </div>
+      <div class="field">
+        <label for="subjectInput">Subject email</label>
+        <input type="text" id="subjectInput" placeholder="Subject">
+      </div>
+    </div>
+    <div class="field">
+      <label for="bodyInput">Isi email</label>
+      <textarea id="bodyInput" rows="16"></textarea>
+      <div class="help" id="attachmentNote"></div>
+    </div>
+
+    <div id="sendAlert" class="alert alert-error hidden"></div>
+    <div id="sendOk" class="alert alert-ok hidden"></div>
+    <div class="btn-row">
+      <button id="sendBtn" class="btn btn-clay">
+        <span class="spinner hidden" id="sendSpinner"></span>
+        <span id="sendLabel">Kirim email</span>
+      </button>
+      <button id="copyBtn" class="btn btn-ghost">Salin isi</button>
+      <a href="/laporan.html" id="reportLink" class="btn btn-ghost hidden">Lihat laporan</a>
+    </div>
+  </section>
+</main>
+
+<script src="/common.js"></script>
+<script src="/tulis.js"></script>
+</body>
+</html>
+
