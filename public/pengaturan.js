@@ -12,6 +12,8 @@ function fillProfile() {
   $("#pSkills").value = p.skills || "";
   $("#pExperience").value = p.experience || "";
   $("#pPortfolio").value = p.portfolio || "";
+  $("#pStatus").value = p.status || "fresh-graduate";
+  $("#pGraduationYear").value = p.graduationYear || "";
   $("#pSignature").value = (cfg.letter && cfg.letter.signature) || "";
   $("#pLength").value = (cfg.letter && cfg.letter.length) || "detail";
 }
@@ -27,6 +29,8 @@ function applyProfile(p) {
     pSkills: "skills",
     pExperience: "experience",
     pPortfolio: "portfolio",
+    pStatus: "status",
+    pGraduationYear: "graduationYear",
   };
   for (const [id, key] of Object.entries(map)) {
     if (p[key]) $("#" + id).value = p[key];
@@ -152,6 +156,8 @@ async function saveSettings() {
       skills: $("#pSkills").value.trim(),
       experience: $("#pExperience").value.trim(),
       portfolio: $("#pPortfolio").value.trim(),
+      status: $("#pStatus").value,
+      graduationYear: $("#pGraduationYear").value.trim(),
     },
     letter: { signature: $("#pSignature").value.trim(), length: $("#pLength").value },
     smtp: {

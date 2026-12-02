@@ -177,6 +177,7 @@ $("#sendBtn").addEventListener("click", async () => {
       method: "POST",
       body: JSON.stringify({
         to,
+        cc: $("#ccInput").value.trim(),
         subject,
         body,
         company: $("#companyInput").value.trim(),

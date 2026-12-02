@@ -75,13 +75,19 @@
 
     <div class="grid-2">
       <div class="field">
-        <label for="toInput">Email tujuan <span class="hint">(wajib)</span></label>
-        <input type="email" id="toInput" placeholder="hrd@perusahaan.co.id">
+        <label for="toInput">Email tujuan <span class="hint">(wajib, boleh lebih dari satu)</span></label>
+        <input type="text" id="toInput" placeholder="hrd@perusahaan.co.id, rekrutmen@perusahaan.co.id">
+        <div class="help">Pisahkan dengan koma bila lebih dari satu penerima.</div>
       </div>
       <div class="field">
         <label for="companyInput">Perusahaan</label>
         <input type="text" id="companyInput" placeholder="Nama perusahaan">
       </div>
+    </div>
+    <div class="field">
+      <label for="ccInput">CC <span class="hint">(opsional)</span></label>
+      <input type="text" id="ccInput" placeholder="manager@perusahaan.co.id">
+      <div class="help">Penerima tembusan. Pisahkan dengan koma bila lebih dari satu.</div>
     </div>
     <div class="grid-2">
       <div class="field">

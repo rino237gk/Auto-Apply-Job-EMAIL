@@ -40,6 +40,18 @@
       <div class="field"><label for="pCity">Kota domisili</label><input type="text" id="pCity" placeholder="Bandung"></div>
     </div>
     <div class="field"><label for="pEducation">Pendidikan</label><input type="text" id="pEducation" placeholder="S1 Teknik Informatika, Universitas ..."></div>
+    <div class="grid-2">
+      <div class="field">
+        <label for="pStatus">Status saat ini</label>
+        <select id="pStatus">
+          <option value="mahasiswa">Masih kuliah / mahasiswa</option>
+          <option value="fresh-graduate">Fresh graduate / lulusan baru</option>
+          <option value="berpengalaman">Sudah berpengalaman</option>
+        </select>
+        <div class="help">Dipakai AI agar surat tidak mengaku pengalaman yang tidak sesuai.</div>
+      </div>
+      <div class="field"><label for="pGraduationYear">Tahun lulus <span class="hint">(kosongkan bila belum lulus)</span></label><input type="text" id="pGraduationYear" placeholder="2025"></div>
+    </div>
     <div class="field"><label for="pSkills">Keahlian <span class="hint">(pisahkan dengan koma)</span></label><input type="text" id="pSkills" placeholder="Excel, digital marketing, komunikasi"></div>
     <div class="field"><label for="pExperience">Pengalaman singkat</label><textarea id="pExperience" rows="4" placeholder="Contoh: 2 tahun sebagai admin di PT ..."></textarea></div>
     <div class="field"><label for="pPortfolio">Link portfolio / LinkedIn</label><input type="text" id="pPortfolio" placeholder="https://..."></div>

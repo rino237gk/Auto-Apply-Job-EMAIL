@@ -8,6 +8,7 @@ function entryRow(entry) {
   const main = el("div", "entry-main");
   main.appendChild(el("div", "entry-title", entry.position || "-"));
   main.appendChild(el("div", "entry-sub", formatDate(entry.date) + " · " + entry.to));
+  if (entry.cc) main.appendChild(el("div", "entry-sub", "CC: " + entry.cc));
   main.appendChild(el("div", "entry-sub", "Subject: " + entry.subject));
 
   const preview = el("div", "letter-preview hidden");

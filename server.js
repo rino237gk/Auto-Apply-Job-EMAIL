@@ -95,18 +95,21 @@ app.post("/api/generate", wrap(async (req, res) => {
 }));
 
 app.post("/api/send", wrap(async (req, res) => {
-  const { to, subject, body, company, position, model } = req.body || {};
-  if (!to || !subject || !body) {
+  const { to, cc, bcc, subject, body, company, position, model } = req.body || {};
+  if (!to || !String(to).trim() || !subject || !body) {
     return res.status(400).json({ error: "Email tujuan, subject, dan isi wajib ada." });
   }
-  const result = await mail.sendLetter({ to, subject, body });
+  const result = await mail.sendLetter({ to, cc, bcc, subject, body });
   const apps = await store.getApplications();
   const entry = {
     id: crypto.randomUUID(),
     date: new Date().toISOString(),
     company: (company || "").trim() || "(tanpa nama)",
     position: (position || "").trim() || "-",
-    to,
+    to: String(to).trim(),
+    cc: String(cc || "").trim(),
+    bcc: String(bcc || "").trim(),
+    recipients: result.recipients,
     subject,
     body,
     model: model || store.getConfig().ai.model,
@@ -114,7 +117,7 @@ app.post("/api/send", wrap(async (req, res) => {
   };
   apps.push(entry);
   await store.saveApplications(apps);
-  res.json({ ok: true, entry });
+  res.json({ ok: true, entry, invalid: result.invalid });
 }));
 
 app.post("/api/smtp-test", wrap(async (req, res) => {
