@@ -98,8 +98,16 @@
 
   <section class="card">
     <div class="card-head"><h2>AI & model</h2></div>
-    <p class="card-sub">Endpoint OpenAI-compatible. Kunci API tersimpan lokal dan tidak ditampilkan utuh.</p>
-    <div class="field"><label for="aBaseUrl">Base URL</label><input type="text" id="aBaseUrl" placeholder="https://clariohub.id/v1"></div>
+    <p class="card-sub">Endpoint OpenAI-compatible (Clario, OpenAI, dll) atau Google Gemini. Kunci API tersimpan lokal dan tidak ditampilkan utuh.</p>
+    <div class="field">
+      <label for="aProvider">Penyedia AI</label>
+      <select id="aProvider">
+        <option value="openai">OpenAI-compatible (Clario, OpenAI, dll)</option>
+        <option value="gemini">Google Gemini (punya kuota gratis)</option>
+      </select>
+      <div class="help">Gemini: buat API key gratis di aistudio.google.com, lalu tempel di kolom API key.</div>
+    </div>
+    <div class="field" id="baseUrlField"><label for="aBaseUrl">Base URL</label><input type="text" id="aBaseUrl" placeholder="https://clariohub.id/v1"></div>
     <div class="field"><label for="aApiKey">API key <span class="hint" id="apiKeyHint"></span></label><input type="password" id="aApiKey" placeholder="Biarkan kosong bila tidak ingin mengubah"></div>
     <div class="field">
       <label for="aModel">Model aktif</label>

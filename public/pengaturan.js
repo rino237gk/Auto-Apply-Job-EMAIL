@@ -49,10 +49,34 @@ function fillSmtp() {
 }
 
 function fillAi() {
+  $("#aProvider").value = cfg.ai.provider || "openai";
   $("#aBaseUrl").value = cfg.ai.baseUrl || "";
+  syncProviderUi();
   $("#aApiKey").value = "";
   $("#apiKeyHint").textContent = cfg.ai.hasApiKey ? "(tersimpan: " + cfg.ai.apiKeyHint + ")" : "(belum diisi)";
 }
+
+function syncProviderUi() {
+  const gemini = $("#aProvider").value === "gemini";
+  show($("#baseUrlField"), !gemini);
+  $("#aApiKey").placeholder = gemini
+    ? "Tempel API key dari Google AI Studio"
+    : "Biarkan kosong bila tidak ingin mengubah";
+}
+
+$("#aProvider").addEventListener("change", async () => {
+  syncProviderUi();
+  const btn = $("#reloadModelsBtn");
+  btn.disabled = true;
+  try {
+    await saveSettings();
+    await loadModels();
+  } catch (err) {
+    flash(err.message, false);
+  } finally {
+    btn.disabled = false;
+  }
+});
 
 function fillCv() {
   const status = $("#cvStatus");
@@ -76,14 +100,18 @@ function fillCv() {
 
 function renderModels() {
   const select = $("#aModel");
-  const ids = [...new Set([...favorites, cfg.ai.model, ...models.map((m) => m.id)])].filter(Boolean);
+  const available = models.map((m) => m.id);
+  const favs = favorites.filter((id) => !available.length || available.includes(id));
+  const ids = [...new Set([...favs, ...available])].filter(Boolean);
+  const current = ids.includes(cfg.ai.model) ? cfg.ai.model : ids[0] || cfg.ai.model || "";
+  if (current && current !== cfg.ai.model) cfg.ai.model = current;
   select.innerHTML = "";
   for (const id of ids) {
-    const opt = el("option", "", favorites.includes(id) ? "★ " + id : id);
+    const opt = el("option", "", favs.includes(id) ? "★ " + id : id);
     opt.value = id;
     select.appendChild(opt);
   }
-  select.value = cfg.ai.model || ids[0] || "";
+  select.value = current;
 
   const list = $("#favoriteList");
   list.innerHTML = "";
@@ -167,7 +195,8 @@ async function saveSettings() {
       secure: Number($("#sPort").value) === 465,
     },
     ai: {
-      baseUrl: $("#aBaseUrl").value.trim(),
+      provider: $("#aProvider").value,
+      baseUrl: $("#aBaseUrl").value.trim() || "https://clariohub.id/v1",
       model: $("#aModel").value,
       favorites,
     },
